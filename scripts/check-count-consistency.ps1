@@ -73,9 +73,9 @@ $mismatches = @()
 
 # Patterns to check: (regex, resource name, actual count)
 $checks = @(
-    @{ Pattern = '(\d+)\s+(?:PM\s+|product\s+management\s+)?skills'; Name = 'skills'; Count = $SkillCount },
-    @{ Pattern = '(\d+)\s+commands'; Name = 'commands'; Count = $CommandCount },
-    @{ Pattern = '(\d+)\s+workflows'; Name = 'workflows'; Count = $WorkflowCount }
+    @{ Pattern = '(\d+)\s+(?:[a-zA-Z][a-zA-Z-]*\s+){0,3}skills'; Name = 'skills'; Count = $SkillCount },
+    @{ Pattern = '(\d+)\s+(?:[a-zA-Z][a-zA-Z-]*\s+){0,3}commands'; Name = 'commands'; Count = $CommandCount },
+    @{ Pattern = '(\d+)\s+(?:[a-zA-Z][a-zA-Z-]*\s+){0,3}workflows'; Name = 'workflows'; Count = $WorkflowCount }
 )
 
 foreach ($file in $filesToCheck) {
@@ -93,8 +93,8 @@ foreach ($file in $filesToCheck) {
         if ($line -match 'v[0-9]+\.') { continue }
 
         foreach ($check in $checks) {
-            $matches = [regex]::Matches($line, $check.Pattern, 'IgnoreCase')
-            foreach ($m in $matches) {
+            $regexMatches = [regex]::Matches($line, $check.Pattern, 'IgnoreCase')
+            foreach ($m in $regexMatches) {
                 $num = [int]$m.Groups[1].Value
                 if ($num -ne $check.Count -and $num -ge $MinThreshold) {
                     $mismatches += "  ${file}:${lineNum}: found '$num $($check.Name)' (actual: $($check.Count))"

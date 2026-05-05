@@ -53,18 +53,18 @@
   <img src="https://img.shields.io/github/last-commit/product-on-purpose/pm-skills?style=flat-square" alt="Last Commit">
 </p>
 
-<!-- ========== NEW: MCP Cross-Reference Badge + Callout ========== -->
+<!-- ========== UPDATED: MCP Cross-Reference Badge + Callout (maintenance mode) ========== -->
 <p align="center">
   <a href="https://github.com/product-on-purpose/pm-skills-mcp">
-    <img src="https://img.shields.io/badge/MCP_Server-available-purple.svg?style=flat-square" alt="MCP Server Available">
+    <img src="https://img.shields.io/badge/MCP_Server-maintenance%20mode-yellow.svg?style=flat-square" alt="MCP Server: Maintenance Mode">
   </a>
 </p>
 
-> **🔥MCP Server Available!** If you are using VS Code, Claude Desktop, Claude Code (CLI), Github Copilot, Cursor, etc... check out **[pm-skills-mcp](https://github.com/product-on-purpose/pm-skills-mcp)** for instant MCP access to the shipped skill library and workflows - no file management required.
+> **MCP Server: Maintenance Mode (effective 2026-05-04).** The companion [`pm-skills-mcp`](https://github.com/product-on-purpose/pm-skills-mcp) server (v2.9.2) remains available on npm for clients that need MCP transport. Active development on the MCP server is paused; security patches and critical bug fixes will continue, and new skill parity with this library is on hold. **For new users, the file-based install path documented in [Getting Started](#getting-started) is the recommended path.** See [MCP Integration](docs/guides/mcp-integration.md) for status details and resumption criteria.
 
 ---
 
-<!-- ========== END NEW ========== -->
+<!-- ========== END UPDATED ========== -->
 
 <p align="center">
   <a href="#the-big-idea">About</a> •
@@ -323,7 +323,7 @@ flowchart LR
 /pm-skill-iterate stakeholder-update-email   # paste the validation report
 ```
 
-See [PM-Skill Lifecycle](docs/pm-skill-lifecycle.md) for workflow patterns and detailed usage.
+See [PM-Skill Lifecycle](docs/guides/pm-skill-lifecycle.md) for workflow patterns and detailed usage.
 
 ### Built with...
 
@@ -364,9 +364,9 @@ PM-Skills follows the **[Agent Skills Specification](https://agentskills.io/spec
 | ------------------- | ------------ | --------------------------------------------------------------------------- | -------------------------------------- |
 | **Claude Code**     | ✅ Native    | Slash commands; optional `sync-claude.(sh|ps1)` to populate `.claude/` cache | Best experience with `/prd`, etc.; helper needed for openskills-style discovery |
 | **Claude.ai**       | ✅ Native    | ZIP upload                                                                  | Upload to Projects                     |
-| **Claude Desktop**  | ✅ Native    | ZIP upload or [MCP](https://github.com/product-on-purpose/pm-skills-mcp)    | MCP recommended for programmatic access |
+| **Claude Desktop**  | ✅ Native    | ZIP upload or [MCP](https://github.com/product-on-purpose/pm-skills-mcp)    | MCP available for programmatic access (server in maintenance mode) |
 | **GitHub Copilot**  | ✅ Native    | AGENTS.md discovery                                                         | Auto-discovers in repo                 |
-| **Cursor**          | ✅ Native    | AGENTS.md or [MCP](https://github.com/product-on-purpose/pm-skills-mcp)     | MCP for programmatic tool access; sync helper optional if using openskills      |
+| **Cursor**          | ✅ Native    | AGENTS.md or [MCP](https://github.com/product-on-purpose/pm-skills-mcp)     | MCP available (server in maintenance mode); sync helper optional if using openskills |
 | **Windsurf**        | ✅ Native    | AGENTS.md discovery                                                         | Auto-discovers; sync helper not needed |
 | **VS Code**         | ✅ Native    | Via extensions                                                              | Cline, Continue, or manual             |
 | **OpenCode**        | ✅ Native    | Skill format                                                                | Direct skill loading                   |
@@ -378,6 +378,8 @@ PM-Skills follows the **[Agent Skills Specification](https://agentskills.io/spec
 
 `PM-Skills` is available in two complementary forms:
 
+> **Note:** `pm-skills-mcp` entered [maintenance mode](docs/guides/mcp-integration.md) on 2026-05-04. It remains available for clients that need MCP transport. New users are best served by the file-based install path (recommended path going forward).
+
 |  | pm-skills (this repo) | [pm-skills-mcp](https://github.com/product-on-purpose/pm-skills-mcp) |
 |---|---|---|
 | **What it is** | Skill library as markdown files | MCP server wrapping the skill library |
@@ -388,9 +390,9 @@ PM-Skills follows the **[Agent Skills Specification](https://agentskills.io/spec
 | **Template access** | Navigate file system | URI-based resources |
 | **Workflows** | Manual orchestration | Tool-based execution |
 | **Customization** | Edit files directly | Set `PM_SKILLS_PATH` to custom folder |
-| **Updates** | `git pull` | `npm update pm-skills-mcp` |
+| **Updates** | `git pull` (active maintenance) | Frozen at v2.9.2 (maintenance mode) |
 
-> Note: pm-skills-mcp v1.x targets the legacy nested layout; use pm-skills-mcp v2.4+ for version-aligned parity with pm-skills v2.4+.
+> Note: pm-skills-mcp v2.9.2 is the final maintenance-mode release, embedding the full current 40-skill catalog. See [MCP Integration](docs/guides/mcp-integration.md) for status details.
 
 **Use `pm-skills` (this repo) when:**
 - You prefer slash commands in Claude Code (`/prd`, `/hypothesis`)
@@ -398,12 +400,12 @@ PM-Skills follows the **[Agent Skills Specification](https://agentskills.io/spec
 - You're using GitHub Copilot or Windsurf with AGENTS.md discovery
 - You want to fork and heavily customize skills for your team
 
-**Use [pm-skills-mcp](https://github.com/product-on-purpose/pm-skills-mcp) when:**
-- You want instant setup with `npx pm-skills-mcp`
-- You're using Claude Desktop, Cursor, or any MCP client
-- You want programmatic tool access without managing files
+**Use [pm-skills-mcp](https://github.com/product-on-purpose/pm-skills-mcp) (maintenance mode) when:**
+- Your team has already adopted it and v2.9.2's catalog meets current needs
+- Your tooling specifically requires the MCP transport (e.g., self-hosted MCP-only configurations)
+- The frozen 40-skill catalog meets your scope (skills added to `pm-skills` after the v2.9.2 build are not embedded)
 
-Both approaches give you access to the same 40 production-ready PM skills (26 phase skills + 8 foundation skills + 6 utility skills).
+The file-based install ships all 40 production-ready PM skills (26 phase skills + 8 foundation skills + 6 utility skills). The frozen v2.9.2 MCP build embeds the same 40-skill catalog at the time of its publication, after which point only the file-based install receives new skills.
 
 See the [Ecosystem Overview](docs/reference/ecosystem.md) for a detailed comparison.
 
@@ -429,9 +431,9 @@ git clone https://github.com/product-on-purpose/pm-skills.git && cd pm-skills
 
 **Need platform-specific instructions?** See [Quick Start by Platform](#quick-start-by-platform) below.
 
-**Want a detailed walkthrough?** Check our [Getting Started Guide](docs/getting-started.md).
+**Want a detailed walkthrough?** Check our [Getting Started Guide](docs/getting-started/index.md).
 
-**Docs navigation:** Quickest: this README’s Quick Start or `QUICKSTART.md` in the repo/release ZIP. Detailed: `docs/getting-started.md` (long-form).
+**Docs navigation:** Quickest: this README’s Quick Start or `QUICKSTART.md` in the repo/release ZIP. Detailed: `docs/getting-started/index.md` (long-form).
 
 ### Install as Claude Code Plugin
 
@@ -866,8 +868,8 @@ pm-skills/
 ├── scripts/                    # sync-claude.(sh|ps1), build-release.(sh|ps1), validate-commands.(sh|ps1)
 ├── .github/                    # CI workflows + automation scripts (validate-mcp-sync)
 ├── docs/                       # Documentation and guides
-│   ├── getting-started.md      # Setup guide
-│   ├── guides/                 # How-to guides (using-skills.md, authoring-pm-skills.md, mcp-integration.md)
+│   ├── getting-started/        # Setup guides (index + quickstart)
+│   ├── guides/                 # How-to guides (using-skills.md, creating-pm-skills.md, mcp-integration.md)
 │   ├── reference/              # Technical specs (categories.md, ecosystem.md, project-structure.md)
 │   └── templates/              # Skill template (SKILL.md, TEMPLATE.md, EXAMPLE.md)
 ├── AGENTS.md                   # Universal agent discovery file
@@ -1096,7 +1098,7 @@ The openskills CLI discovers skills in `.claude/skills/` directories. PM-Skills 
 <details>
 <summary><strong>Can I contribute new skills?</strong></summary>
 
-Absolutely! Check out our [authoring guide](docs/guides/authoring-pm-skills.md) for the full process. We use a curated contribution model-submit a proposal via GitHub issue first, then create your skill following our template structure. All contributions are reviewed for quality and alignment with PM best practices.
+Absolutely! Check out our [authoring guide](docs/guides/creating-pm-skills.md) for the full process. We use a curated contribution model-submit a proposal via GitHub issue first, then create your skill following our template structure. All contributions are reviewed for quality and alignment with PM best practices.
 
 </details>
 
@@ -1168,7 +1170,7 @@ Have ideas for making PM-Skills even better? Here are some ways to contribute an
 
 **Skill Contributions**
 
-- Check out our [authoring guide](docs/guides/authoring-pm-skills.md) to create your own skills
+- Check out our [authoring guide](docs/guides/creating-pm-skills.md) to create your own skills
 - Review the [skill template](docs/templates/skill-template/) for the expected structure
 
 **Spread the Word**

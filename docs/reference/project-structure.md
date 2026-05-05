@@ -2,7 +2,7 @@
 
 ## Table of Contents
 - [Directory Overview](#directory-overview)
-- [/skills/ . Skills](#skills--the-32-pm-skills-flat)
+- [/skills/ . Skills](#skills--the-40-pm-skills-flat)
 - [/commands/ . Slash Commands](#commands--slash-commands)
 - [/workflows/ . Workflows](#workflows--workflows)
 - [/docs/ . Documentation](#docs--documentation)
@@ -19,8 +19,8 @@ This document provides a comprehensive overview of the PM-Skills repository stru
 
 ```
 pm-skills/
-├── skills/                     # Core PM skills (38 total, flat)
-├── commands/                   # Slash command markdown files (45 total + .gitkeep)
+├── skills/                     # Core PM skills (40 total, flat)
+├── commands/                   # Slash command markdown files (47 total + .gitkeep)
 ├── _workflows/                 # Workflows
 ├── docs/                       # Documentation (incl. templates)
 │   └── templates/              # Skill creation templates
@@ -98,11 +98,18 @@ skills/{skill-name}/
 | `deliver-launch-checklist` | Pre-launch verification checklist |
 | `deliver-release-notes` | User-facing release communication |
 
-#### Foundation (1 skill)
+#### Foundation (8 skills)
 
 | Skill | Purpose |
 |-------|---------|
+| `foundation-lean-canvas` | One-page lean canvas across nine interlocking blocks |
+| `foundation-meeting-agenda` | Attendee-facing pre-meeting agenda |
+| `foundation-meeting-brief` | Private pre-meeting strategic preparation |
+| `foundation-meeting-recap` | Post-meeting summary with decisions and actions |
+| `foundation-meeting-synthesize` | Cross-meeting pattern synthesis from multiple recaps |
+| `foundation-okr-writer` | Outcome-based OKR set authoring with coaching |
 | `foundation-persona` | Evidence-calibrated product or marketing persona generation |
+| `foundation-stakeholder-update` | Async stakeholder communication for non-attendees |
 
 #### Utility (6 skills)
 
@@ -115,7 +122,7 @@ skills/{skill-name}/
 | `utility-slideshow-creator` | Generate professional presentations from JSON deck specs |
 | `utility-update-pm-skills` | Check for updates and update local pm-skills installation |
 
-#### Measure Phase (4 skills)
+#### Measure Phase (5 skills)
 
 | Skill | Purpose |
 |-------|---------|
@@ -123,6 +130,7 @@ skills/{skill-name}/
 | `measure-instrumentation-spec` | Event tracking requirements |
 | `measure-dashboard-requirements` | Analytics dashboard specifications |
 | `measure-experiment-results` | Document learnings from experiments |
+| `measure-okr-grader` | Score OKR achievement at end-of-quarter using canonical type and indicator-class enums |
 
 #### Iterate Phase (4 skills)
 
@@ -163,11 +171,19 @@ Contains Claude Code slash command definitions. Each `.md` maps a `/command` to 
 | `/experiment-design` | measure-experiment-design |
 | `/experiment-results` | measure-experiment-results |
 | `/instrumentation-spec` | measure-instrumentation-spec |
+| `/okr-grader` | measure-okr-grader |
 | `/lessons-log` | iterate-lessons-log |
 | `/pivot-decision` | iterate-pivot-decision |
 | `/refinement-notes` | iterate-refinement-notes |
 | `/retrospective` | iterate-retrospective |
+| `/lean-canvas` | foundation-lean-canvas |
+| `/meeting-agenda` | foundation-meeting-agenda |
+| `/meeting-brief` | foundation-meeting-brief |
+| `/meeting-recap` | foundation-meeting-recap |
+| `/meeting-synthesize` | foundation-meeting-synthesize |
+| `/okr-writer` | foundation-okr-writer |
 | `/persona` | foundation-persona |
+| `/stakeholder-update` | foundation-stakeholder-update |
 | `/pm-skill-iterate` | utility-pm-skill-iterate |
 | `/pm-skill-validate` | utility-pm-skill-validate |
 | `/mermaid-diagrams` | utility-mermaid-diagrams |
@@ -206,10 +222,10 @@ Workflows chain multiple skills together into guided, end-to-end sequences.
 
 ```
 docs/
-├── getting-started.md        # Quick setup guide
+├── getting-started/          # Quick setup guides (index + quickstart)
 ├── guides/
 │   ├── using-skills.md       # How to use skills effectively
-│   └── authoring-pm-skills.md # How to create new skills
+│   └── creating-pm-skills.md # How to create new skills
 ├── reference/
 │   ├── categories.md         # Skill categorization system
 │   ├── frontmatter-schema.yaml # Metadata specification
@@ -220,9 +236,9 @@ docs/
 
 | Document | Audience | Purpose |
 |----------|----------|---------|
-| `getting-started.md` | New users | Installation and first steps |
+| `getting-started/index.md` | New users | Installation and first steps |
 | `guides/using-skills.md` | All users | Beginner to advanced usage |
-| `guides/creating-skills.md` | Contributors | Skill creation guide |
+| `guides/creating-pm-skills.md` | Contributors | Skill creation guide |
 | `reference/categories.md` | Contributors | Category taxonomy |
 | `reference/frontmatter-schema.yaml` | Contributors | Metadata validation rules |
 
@@ -240,7 +256,7 @@ docs/templates/
     └── EXAMPLE.md            # Example template
 ```
 
-Use these templates when contributing a new skill. See [authoring-pm-skills.md](../guides/creating-skills.md) for the full process.
+Use these templates when contributing a new skill. See [creating-pm-skills.md](../guides/creating-pm-skills.md) for the full process.
 
 ---
 
@@ -316,8 +332,8 @@ This directory helps AI assistants maintain context across sessions. Not require
 
 ## Related Documentation
 
-- [Getting Started Guide](../getting-started.md)
+- [Getting Started Guide](../getting-started/index.md)
 - [Using Skills Guide](../guides/using-skills.md)
-- [Authoring PM Skills](../guides/creating-skills.md)
+- [Creating PM Skills](../guides/creating-pm-skills.md)
 - [Category Reference](categories.md)
 - [Frontmatter Schema](frontmatter-schema.yaml)
